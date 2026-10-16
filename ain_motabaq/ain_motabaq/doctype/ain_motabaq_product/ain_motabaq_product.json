@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:PROD-{barcode}",
+ "creation": "2026-10-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_section",
+  "barcode",
+  "product_name_ar",
+  "product_name_en",
+  "brand",
+  "column_break_1",
+  "manufacturer_name",
+  "country_of_origin",
+  "is_active",
+  "image",
+  "conformity_section",
+  "conformity_status",
+  "standard_specification",
+  "certificate_number",
+  "column_break_2",
+  "certificate_issue_date",
+  "certificate_expiry_date",
+  "organization_notes",
+  "details_section",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "بيانات المنتج الأساسية / Product Information"
+  },
+  {
+   "fieldname": "barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "الباركود / Barcode",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "product_name_ar",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "اسم المنتج (عربي) / Product Name (Arabic)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "product_name_en",
+   "fieldtype": "Data",
+   "label": "اسم المنتج (إنجليزي) / Product Name (English)"
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "العلامة التجارية / Brand"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manufacturer_name",
+   "fieldtype": "Data",
+   "label": "الشركة المصنعة أو المستوردة / Manufacturer"
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "label": "بلد المنشأ / Country of Origin",
+   "options": "Country"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "مفعل في نتائج البحث / Is Active"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "صورة المنتج / Product Image"
+  },
+  {
+   "fieldname": "conformity_section",
+   "fieldtype": "Section Break",
+   "label": "بيانات المطابقة والمواصفات القياسية / Conformity & Standards"
+  },
+  {
+   "default": "CONFORMING",
+   "fieldname": "conformity_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة المطابقة / Conformity Status",
+   "options": "CONFORMING\nNON_CONFORMING\nUNDER_INSPECTION\nWITHDRAWN\nNOT_REGISTERED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "standard_specification",
+   "fieldtype": "Data",
+   "label": "المواصفة القياسية المعتمدة / Standard Specification"
+  },
+  {
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "رقم شهادة المطابقة / الترخيص / Certificate No"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_issue_date",
+   "fieldtype": "Date",
+   "label": "تاريخ إصدار الشهادة / Issue Date"
+  },
+  {
+   "fieldname": "certificate_expiry_date",
+   "fieldtype": "Date",
+   "label": "تاريخ انتهاء الشهادة / Expiry Date"
+  },
+  {
+   "fieldname": "organization_notes",
+   "fieldtype": "Small Text",
+   "label": "ملاحظات الهيئة للمستهلك / YSMO Notes"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "تفاصيل ومكونات / Details & Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "الوصف والمكونات / Description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-10-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ain Motabaq",
+ "name": "Ain Motabaq Product",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Officer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "barcode,product_name_ar,product_name_en,brand",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

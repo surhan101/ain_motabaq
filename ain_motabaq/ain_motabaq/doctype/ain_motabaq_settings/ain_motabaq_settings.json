@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-10-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "app_display_name",
+  "current_version",
+  "min_supported_version",
+  "column_break_1",
+  "maintenance_mode",
+  "maintenance_message",
+  "support_section",
+  "support_phone",
+  "support_email",
+  "column_break_2",
+  "privacy_policy_url",
+  "terms_of_service_url",
+  "announcement_section",
+  "announcement_enabled",
+  "announcement_title",
+  "column_break_3",
+  "announcement_body",
+  "upload_section",
+  "max_upload_size_mb",
+  "column_break_4",
+  "allowed_file_types"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "إعدادات التطبيق والإصدار / App & Version Governance"
+  },
+  {
+   "default": "عين مطابق",
+   "fieldname": "app_display_name",
+   "fieldtype": "Data",
+   "label": "اسم التطبيق / Display Name",
+   "reqd": 1
+  },
+  {
+   "default": "1.0.0",
+   "fieldname": "current_version",
+   "fieldtype": "Data",
+   "label": "الإصدار الحالي المستقر / Current Version",
+   "reqd": 1
+  },
+  {
+   "default": "1.0.0",
+   "fieldname": "min_supported_version",
+   "fieldtype": "Data",
+   "label": "الحد الأدنى للإصدار المدعوم / Minimum Supported Version",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "maintenance_mode",
+   "fieldtype": "Check",
+   "label": "وضع الصيانة / Maintenance Mode"
+  },
+  {
+   "default": "النظام تحت الصيانة المجدولة حالياً، يرجى المحاولة لاحقاً.",
+   "fieldname": "maintenance_message",
+   "fieldtype": "Small Text",
+   "label": "رسالة وضع الصيانة / Maintenance Message"
+  },
+  {
+   "fieldname": "support_section",
+   "fieldtype": "Section Break",
+   "label": "بيانات الدعم والسياسات / Support & Policy"
+  },
+  {
+   "default": "175",
+   "fieldname": "support_phone",
+   "fieldtype": "Data",
+   "label": "رقم هاتف الدعم والبلاغات / Support Phone"
+  },
+  {
+   "default": "support@ysmo.gov.ye",
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "بريد الدعم الفني / Support Email"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "https://ysmo.gov.ye/privacy",
+   "fieldname": "privacy_policy_url",
+   "fieldtype": "Data",
+   "label": "رابط سياسة الخصوصية / Privacy Policy URL"
+  },
+  {
+   "default": "https://ysmo.gov.ye/terms",
+   "fieldname": "terms_of_service_url",
+   "fieldtype": "Data",
+   "label": "رابط الشروط والأحكام / Terms of Service URL"
+  },
+  {
+   "fieldname": "announcement_section",
+   "fieldtype": "Section Break",
+   "label": "شريط الإعلانات العام / Public Announcement Banner"
+  },
+  {
+   "default": "0",
+   "fieldname": "announcement_enabled",
+   "fieldtype": "Check",
+   "label": "تفعيل الإعلان في التطبيق / Enable Announcement"
+  },
+  {
+   "fieldname": "announcement_title",
+   "fieldtype": "Data",
+   "label": "عنوان الإعلان / Announcement Title"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "announcement_body",
+   "fieldtype": "Small Text",
+   "label": "نص الإعلان / Announcement Body"
+  },
+  {
+   "fieldname": "upload_section",
+   "fieldtype": "Section Break",
+   "label": "قيود رفع الملفات / File Upload Policy"
+  },
+  {
+   "default": "10",
+   "fieldname": "max_upload_size_mb",
+   "fieldtype": "Int",
+   "label": "الحد الأقصى لحجم الملف (ميجابايت) / Max Upload Size (MB)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "jpg,jpeg,png,pdf",
+   "fieldname": "allowed_file_types",
+   "fieldtype": "Data",
+   "label": "الامتدادات المسموح بها / Allowed Extensions"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-10-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ain Motabaq",
+ "name": "Ain Motabaq Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

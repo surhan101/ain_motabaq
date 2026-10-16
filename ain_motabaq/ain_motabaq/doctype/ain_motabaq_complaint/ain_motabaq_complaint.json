@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-10-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "basic_section",
+  "user_profile",
+  "complaint_category",
+  "facility_name",
+  "column_break_1",
+  "status",
+  "assigned_officer",
+  "details_section",
+  "description",
+  "attachments_section",
+  "attachment_1",
+  "column_break_2",
+  "attachment_2",
+  "resolution_section",
+  "official_resolution",
+  "admin_notes"
+ ],
+ "fields": [
+  {
+   "default": "CMP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم / Naming Series",
+   "options": "CMP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "معلومات الشكوى الأساسية / Complaint Information"
+  },
+  {
+   "fieldname": "user_profile",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "صاحب الشكوى / Submitting User",
+   "options": "Ain Motabaq User Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "complaint_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "تصنيف الشكوى / Complaint Category",
+   "options": "DEFECTIVE_PRODUCT\nCOMMERCIAL_FRAUD\nWARRANTY_DENIAL\nPOOR_SERVICE\nUNSAFE_PRODUCT\nOTHER",
+   "reqd": 1
+  },
+  {
+   "fieldname": "facility_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "المنشأة المشتكى عليها / Facility Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "SUBMITTED",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة الشكوى / Status",
+   "options": "SUBMITTED\nUNDER_REVIEW\nIN_MEDIATION\nRESOLVED\nREJECTED\nCLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assigned_officer",
+   "fieldtype": "Link",
+   "label": "الموظف المختص / Assigned Officer",
+   "options": "User"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "تفاصيل الشكوى / Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "شرح الشكوى / Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "مرفقات الشكوى (فواتير، وثائق) / Attachments"
+  },
+  {
+   "fieldname": "attachment_1",
+   "fieldtype": "Attach",
+   "label": "المرفق الأول / Attachment 1"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attachment_2",
+   "fieldtype": "Attach",
+   "label": "المرفق الثاني / Attachment 2"
+  },
+  {
+   "fieldname": "resolution_section",
+   "fieldtype": "Section Break",
+   "label": "القرار والحل الرسمي / Official Resolution"
+  },
+  {
+   "fieldname": "official_resolution",
+   "fieldtype": "Text",
+   "label": "نص القرار والرد للمستهلك / Resolution Text"
+  },
+  {
+   "fieldname": "admin_notes",
+   "fieldtype": "Small Text",
+   "label": "ملاحظات إدارية سرية / Internal Admin Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-10-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ain Motabaq",
+ "name": "Ain Motabaq Complaint",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Officer",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

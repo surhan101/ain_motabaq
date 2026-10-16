@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MBL-{mobile_number}",
+ "creation": "2026-10-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_section",
+  "user",
+  "mobile_number",
+  "full_name",
+  "column_break_1",
+  "email",
+  "status",
+  "preferred_language",
+  "verification_section",
+  "phone_verified",
+  "phone_verified_at",
+  "column_break_2",
+  "privacy_policy_accepted",
+  "privacy_policy_version",
+  "last_active_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "المعلومات الأساسية / Basic Information"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "المستخدم المرتبط / Linked User",
+   "options": "User",
+   "unique": 1
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "رقم الهاتف / Mobile Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "الاسم الكامل / Full Name"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "البريد الإلكتروني / Email"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة الحساب / Account Status",
+   "options": "Active\nSuspended\nPending Verification\nDeactivated",
+   "reqd": 1
+  },
+  {
+   "default": "ar",
+   "fieldname": "preferred_language",
+   "fieldtype": "Select",
+   "label": "اللغة المفضلة / Preferred Language",
+   "options": "ar\nen"
+  },
+  {
+   "fieldname": "verification_section",
+   "fieldtype": "Section Break",
+   "label": "حالة التوثيق والامتثال / Verification & Compliance"
+  },
+  {
+   "default": "0",
+   "fieldname": "phone_verified",
+   "fieldtype": "Check",
+   "label": "تم توثيق الهاتف / Phone Verified"
+  },
+  {
+   "fieldname": "phone_verified_at",
+   "fieldtype": "Datetime",
+   "label": "تاريخ توثيق الهاتف / Phone Verified At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "privacy_policy_accepted",
+   "fieldtype": "Check",
+   "label": "الموافقة على سياسة الخصوصية / Privacy Policy Accepted"
+  },
+  {
+   "default": "1.0",
+   "fieldname": "privacy_policy_version",
+   "fieldtype": "Data",
+   "label": "إصدار سياسة الخصوصية / Privacy Policy Version"
+  },
+  {
+   "fieldname": "last_active_at",
+   "fieldtype": "Datetime",
+   "label": "آخر نشاط / Last Active At",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-10-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ain Motabaq",
+ "name": "Ain Motabaq User Profile",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Officer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

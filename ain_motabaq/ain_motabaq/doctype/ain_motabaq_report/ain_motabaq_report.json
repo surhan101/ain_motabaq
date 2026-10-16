@@ -1,0 +1,238 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-10-16 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "basic_section",
+  "user_profile",
+  "report_category",
+  "subject",
+  "column_break_1",
+  "status",
+  "assigned_to",
+  "product_section",
+  "product_barcode",
+  "product_name",
+  "store_name",
+  "column_break_2",
+  "location_address",
+  "latitude",
+  "longitude",
+  "details_section",
+  "description",
+  "attachments_section",
+  "attachment_1",
+  "attachment_2",
+  "column_break_3",
+  "attachment_3",
+  "resolution_section",
+  "official_response",
+  "admin_notes"
+ ],
+ "fields": [
+  {
+   "default": "REP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "سلسلة الترقيم / Naming Series",
+   "options": "REP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "المعلومات الأساسية للبلاغ / Report Information"
+  },
+  {
+   "fieldname": "user_profile",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "مقدم البلاغ / Submitting User",
+   "options": "Ain Motabaq User Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "report_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "تصنيف المخالفة / Violation Category",
+   "options": "EXPIRED_PRODUCT\nCOUNTERFEIT\nNON_CONFORMING\nDAMAGED_PACKAGING\nUNAUTHORIZED_FACILITY\nPRICE_FRAUD\nOTHER",
+   "reqd": 1
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "موضوع البلاغ / Subject",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "SUBMITTED",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "حالة البلاغ / Report Status",
+   "options": "SUBMITTED\nUNDER_REVIEW\nINSPECTOR_ASSIGNED\nACTION_TAKEN\nREJECTED\nCLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "المفتش المكلف / Assigned Inspector",
+   "options": "User"
+  },
+  {
+   "fieldname": "product_section",
+   "fieldtype": "Section Break",
+   "label": "بيانات المنتج والمنشأة المخالفة / Product & Facility Details"
+  },
+  {
+   "fieldname": "product_barcode",
+   "fieldtype": "Data",
+   "label": "باركود المنتج / Product Barcode"
+  },
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "label": "اسم المنتج / Product Name"
+  },
+  {
+   "fieldname": "store_name",
+   "fieldtype": "Data",
+   "label": "اسم المحل / المتجر / Store Name"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "location_address",
+   "fieldtype": "Data",
+   "label": "العنوان والموقع / Location Address"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "خط العرض / Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "خط الطول / Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "شرح وتفاصيل المخالفة / Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "شرح البلاغ / Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "المرفقات والصور / Attachments"
+  },
+  {
+   "fieldname": "attachment_1",
+   "fieldtype": "Attach",
+   "label": "المرفق الأول / Attachment 1"
+  },
+  {
+   "fieldname": "attachment_2",
+   "fieldtype": "Attach",
+   "label": "المرفق الثاني / Attachment 2"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attachment_3",
+   "fieldtype": "Attach",
+   "label": "المرفق الثالث / Attachment 3"
+  },
+  {
+   "fieldname": "resolution_section",
+   "fieldtype": "Section Break",
+   "label": "الإجراءات والرد الرسمي / Official Action & Response"
+  },
+  {
+   "fieldname": "official_response",
+   "fieldtype": "Small Text",
+   "label": "الرد الرسمي للمستهلك / Official Response"
+  },
+  {
+   "fieldname": "admin_notes",
+   "fieldtype": "Small Text",
+   "label": "ملاحظات إدارية سرية / Internal Admin Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-10-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ain Motabaq",
+ "name": "Ain Motabaq Report",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ain Motabaq Officer",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

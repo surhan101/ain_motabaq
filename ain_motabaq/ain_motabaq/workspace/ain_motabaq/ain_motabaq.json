@@ -1,0 +1,107 @@
+{
+ "app": "ain_motabaq",
+ "charts": [],
+ "content": "[{\"id\":\"ain-header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">📱 منصة عين مطابق (Ain Motabaq Control Center)</span>\",\"col\":12}},{\"id\":\"ain-intro\",\"type\":\"paragraph\",\"data\":{\"text\":\"<p style=\\\"color: #64748b; margin-top: 4px;\\\">مركز التحكم الإداري المركزي المخصص لتطبيق الأندرويد عين مطابق — الهيئة اليمنية للمواصفات والمقاييس وضبط الجودة (YSMO). إدارة البلاغات، شكاوى المستهلكين، فحص مطابقة المنتجات، وإعدادات الموبايل.</p>\",\"col\":12}},{\"id\":\"ain-shortcuts\",\"type\":\"card\",\"data\":{\"card_name\":\"الوصول السريع\",\"col\":12}}]",
+ "creation": "2026-10-16 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "mobile",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Ain Motabaq",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "بلاغات المخالفات (Reports)",
+   "link_count": 0,
+   "link_to": "Ain Motabaq Report",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "شكاوى المستهلكين (Complaints)",
+   "link_count": 0,
+   "link_to": "Ain Motabaq Complaint",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "سجل مطابقة المنتجات (Products)",
+   "link_count": 0,
+   "link_to": "Ain Motabaq Product",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "مستخدمو الهاتف (Mobile Users)",
+   "link_count": 0,
+   "link_to": "Ain Motabaq User Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "الأجهزة المسجلة (Devices)",
+   "link_count": 0,
+   "link_to": "Ain Motabaq Device",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "سجل التدقيق الأمني (Audit Logs)",
+   "link_count": 0,
+   "link_to": "Ain Motabaq Audit Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "إعدادات المنصة (Settings)",
+   "link_count": 0,
+   "link_to": "Ain Motabaq Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-10-16 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ain Motabaq",
+ "name": "Ain Motabaq",
+ "owner": "Administrator",
+ "public": 1,
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Ain Motabaq Administrator"
+  },
+  {
+   "role": "Ain Motabaq Officer"
+  }
+ ],
+ "sequence_id": 1.0,
+ "title": "Ain Motabaq"
+}

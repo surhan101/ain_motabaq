@@ -1,0 +1,22 @@
+[project]
+name = "ain_motabaq"
+authors = [
+    { name = "YSMO Development Team", email = "dev@ysmo.gov.ye"}
+]
+description = "Ain Motabaq Mobile Platform for Consumer Protection, Product Conformity, Reports and Complaints"
+requires-python = ">=3.14"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=16.0.0" # Managed by bench
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
