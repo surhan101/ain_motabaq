@@ -1,6 +1,6 @@
 import frappe
 from frappe.utils import now_datetime
-from ain_motabaq.api.v1 import response, error_response
+from ain_motabaq.api.v1 import response, error_response, extract_param
 from ain_motabaq.services.auth_service import authenticate_request
 
 @frappe.whitelist(allow_guest=True)
@@ -11,8 +11,8 @@ def list_notifications(page: int = 1, page_length: int = 20):
     """
     try:
         profile, _ = authenticate_request()
-        p = page or frappe.form_dict.get("page") or 1
-        pl = page_length or frappe.form_dict.get("page_length") or 20
+        p = page or extract_param("page") or 1
+        pl = page_length or extract_param("page_length", "page_size", "limit") or 20
         start = (int(p) - 1) * int(pl)
 
         filters = {"user_profile": profile.name}
@@ -47,8 +47,8 @@ def mark_read(notification_id: str = None, mark_all: bool = False):
     """
     try:
         profile, _ = authenticate_request()
-        n_id = notification_id or frappe.form_dict.get("notification_id")
-        all_flag = mark_all or frappe.form_dict.get("mark_all")
+        n_id = notification_id or extract_param("notification_id", "id", "name")
+        all_flag = mark_all or extract_param("mark_all", "all")
 
         now = now_datetime()
         if all_flag and (all_flag == "1" or all_flag is True or str(all_flag).lower() == "true"):
@@ -68,3 +68,14 @@ def mark_read(notification_id: str = None, mark_all: bool = False):
         return response(data={"notification_id": n_id, "is_read": 1}, message="Notification marked as read.")
     except Exception as e:
         return error_response(message=str(e), code="MARK_READ_FAILED")
+
+@frappe.whitelist(allow_guest=True)
+def get_list(page: int = 1, page_length: int = 20):
+    """Alias for list_notifications to match REST conventions."""
+    return list_notifications(page=page, page_length=page_length)
+
+@frappe.whitelist(allow_guest=True)
+def mark_as_read(notification_id: str = None, mark_all: bool = False):
+    """Alias for mark_read to match REST conventions."""
+    return mark_read(notification_id=notification_id, mark_all=mark_all)
+

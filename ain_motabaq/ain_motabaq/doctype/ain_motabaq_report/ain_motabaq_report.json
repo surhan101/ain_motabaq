@@ -13,6 +13,8 @@
   "subject",
   "column_break_1",
   "status",
+  "submission_date",
+  "source",
   "assigned_to",
   "product_section",
   "product_barcode",
@@ -86,6 +88,19 @@
    "label": "حالة البلاغ / Report Status",
    "options": "SUBMITTED\nUNDER_REVIEW\nINSPECTOR_ASSIGNED\nACTION_TAKEN\nREJECTED\nCLOSED",
    "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "submission_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "تاريخ التقديم / Submission Date"
+  },
+  {
+   "default": "API/Gateway",
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "مصدر البلاغ / Submission Source"
   },
   {
    "fieldname": "assigned_to",

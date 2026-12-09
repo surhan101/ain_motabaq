@@ -13,6 +13,8 @@
   "facility_name",
   "column_break_1",
   "status",
+  "submission_date",
+  "source",
   "assigned_officer",
   "details_section",
   "description",
@@ -78,6 +80,19 @@
    "label": "حالة الشكوى / Status",
    "options": "SUBMITTED\nUNDER_REVIEW\nIN_MEDIATION\nRESOLVED\nREJECTED\nCLOSED",
    "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "submission_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "تاريخ التقديم / Submission Date"
+  },
+  {
+   "default": "API/Gateway",
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "مصدر الشكوى / Submission Source"
   },
   {
    "fieldname": "assigned_officer",

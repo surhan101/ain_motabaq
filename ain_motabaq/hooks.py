@@ -26,11 +26,11 @@ app_license = "mit"
 
 # Scheduled Tasks
 # ---------------
-# scheduler_events = {
-# 	"daily": [
-# 		"ain_motabaq.services.auth_service.clean_expired_sessions"
-# 	]
-# }
+scheduler_events = {
+	"daily": [
+		"ain_motabaq.services.auth_service.clean_expired_sessions"
+	]
+}
 
 # User Data Protection & Fixtures
 # --------------------
@@ -38,3 +38,10 @@ app_license = "mit"
 # --------------------------------
 after_install = "ain_motabaq.setup.after_install"
 after_migrate = "ain_motabaq.setup.after_migrate"
+
+# Authentication Hooks
+# --------------------
+auth_hooks = [
+	"ain_motabaq.services.auth_service.validate_bearer_token"
+]
+

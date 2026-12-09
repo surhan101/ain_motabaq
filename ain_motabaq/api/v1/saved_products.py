@@ -65,8 +65,16 @@ def add(barcode: str = None, user_notes: str = None):
     """
     try:
         profile, _ = authenticate_request()
-        bcode = barcode or frappe.form_dict.get("barcode")
-        notes = user_notes or frappe.form_dict.get("user_notes")
+        bcode = barcode or frappe.form_dict.get("barcode") or frappe.form_dict.get("product_barcode")
+        notes = user_notes or frappe.form_dict.get("user_notes") or frappe.form_dict.get("notes")
+
+        if not bcode and getattr(frappe.local, "request", None) and frappe.local.request.is_json:
+            try:
+                body = frappe.local.request.get_json() or {}
+                bcode = body.get("barcode") or body.get("product_barcode")
+                notes = notes or body.get("user_notes") or body.get("notes")
+            except Exception:
+                pass
 
         if not bcode:
             return error_response(message="Barcode is required.", code="MISSING_BARCODE")
@@ -104,7 +112,14 @@ def remove(barcode: str = None):
     """
     try:
         profile, _ = authenticate_request()
-        bcode = barcode or frappe.form_dict.get("barcode")
+        bcode = barcode or frappe.form_dict.get("barcode") or frappe.form_dict.get("product_barcode")
+
+        if not bcode and getattr(frappe.local, "request", None) and frappe.local.request.is_json:
+            try:
+                body = frappe.local.request.get_json() or {}
+                bcode = body.get("barcode") or body.get("product_barcode")
+            except Exception:
+                pass
         if not bcode:
             return error_response(message="Barcode is required.", code="MISSING_BARCODE")
 
@@ -123,3 +138,7 @@ def remove(barcode: str = None):
         return response(data={"removed": True}, message="Product removed from favorites.")
     except Exception as e:
         return error_response(message=str(e), code="REMOVE_FAILED")
+
+
+# Aliases for backwards and flexible client compatibility
+save = add

@@ -15,10 +15,11 @@ def create_or_get_mobile_user(mobile_number: str, full_name: str = None, email: 
     Ensure a Frappe User and linked Ain Motabaq User Profile exist.
     Guarantees least privilege: desk_access is strictly disabled.
     """
-    mobile_clean = mobile_number.strip().replace(" ", "").replace("-", "")
+    from ain_motabaq.services.otp_service import normalize_mobile_number
+    mobile_clean = normalize_mobile_number(mobile_number)
     
     # 1. Determine user email / username
-    user_email = email.strip() if email else f"mob_{mobile_clean}@ainmotabaq.ysmo.local"
+    user_email = email.strip() if email else f"mob_{mobile_clean.replace('+', '')}@ainmotabaq.ysmo.local"
 
     # Check if Frappe User exists
     user_name = frappe.db.get_value("User", {"email": user_email}, "name")
@@ -142,7 +143,12 @@ def authenticate_request() -> tuple:
     auth_header = None
     try:
         if getattr(frappe.local, "request", None):
-            auth_header = frappe.get_request_header("Authorization")
+            auth_header = (
+                frappe.get_request_header("X-User-Authorization")
+                or frappe.get_request_header("Authorization")
+                or frappe.local.request.headers.get("X-User-Authorization")
+                or frappe.local.request.headers.get("Authorization")
+            )
     except Exception:
         pass
 
@@ -212,3 +218,69 @@ def request_account_deletion(profile_name: str) -> bool:
 
     log_event("ACCOUNT_DELETED", user=profile.mobile_number, reference_doctype="Ain Motabaq User Profile", reference_name=profile_name)
     return True
+
+def validate_bearer_token():
+    """
+    Frappe auth_hooks handler to authenticate requests using Ain Motabaq bearer tokens.
+    Sets frappe.session.user if a valid token is provided.
+    """
+    auth_header = frappe.get_request_header("Authorization")
+    if not auth_header:
+        return
+
+    raw_token = auth_header.split(" ", 1)[-1].strip() if " " in auth_header else auth_header.strip()
+    if not raw_token:
+        return
+
+    token_hash = _hash_token(raw_token)
+    token_data = frappe.db.get_value(
+        "Ain Motabaq Session Token",
+        {"token_hash": token_hash, "is_revoked": 0},
+        ["name", "user", "user_profile", "expires_at"],
+        as_dict=True
+    )
+    if not token_data:
+        return
+
+    from frappe.utils import get_datetime, now_datetime
+    if token_data.expires_at and get_datetime(token_data.expires_at) < now_datetime():
+        return
+
+    profile_status = frappe.db.get_value("Ain Motabaq User Profile", token_data.user_profile, "status")
+    if profile_status != "Active":
+        return
+
+    frappe.set_user(token_data.user)
+
+
+def clean_expired_sessions():
+    """
+    Scheduled maintenance task to clean up expired tokens, stale OTP challenges,
+    and expired idempotency records. Runs daily via Frappe scheduler.
+    """
+    from frappe.utils import add_to_date, now_datetime
+    now = now_datetime()
+
+    # 1. Clean revoked or expired session tokens older than 30 days
+    thirty_days_ago = add_to_date(now, days=-30)
+    frappe.db.sql("""
+        DELETE FROM `tabAin Motabaq Session Token`
+        WHERE (`expires_at` < %s OR `is_revoked` = 1) AND `modified` < %s
+    """, (now, thirty_days_ago))
+
+    # 2. Clean stale OTP challenges older than 3 days
+    three_days_ago = add_to_date(now, days=-3)
+    frappe.db.sql("""
+        DELETE FROM `tabAin Motabaq OTP Challenge`
+        WHERE `creation` < %s
+    """, (three_days_ago,))
+
+    # 3. Clean expired idempotency records
+    frappe.db.sql("""
+        DELETE FROM `tabAin Motabaq Idempotency Record`
+        WHERE `expires_at` < %s
+    """, (now,))
+
+    frappe.db.commit()
+
+

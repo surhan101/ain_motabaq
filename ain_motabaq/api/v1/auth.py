@@ -23,33 +23,49 @@ def request_otp(mobile_number: str = None, purpose: str = "LOGIN"):
         return error_response(message=str(e), code="OTP_REQUEST_FAILED")
 
 @frappe.whitelist(allow_guest=True)
-def verify_otp(challenge_id: str = None, otp_code: str = None, full_name: str = None, email: str = None):
+def verify_otp(challenge_id: str = None, otp_code: str = None, mobile_number: str = None, otp: str = None, full_name: str = None, email: str = None, purpose: str = None):
     """
     Confirm an OTP challenge and establish an authenticated session.
+    Supports both Canonical Version 2 (challenge_id + otp_code)
+    and Direct Version 1 (mobile_number + otp).
     Route: /api/method/ain_motabaq.api.v1.auth.verify_otp
     """
     try:
         c_id = challenge_id or frappe.form_dict.get("challenge_id")
-        code = otp_code or frappe.form_dict.get("otp_code")
+        code = otp_code or otp or frappe.form_dict.get("otp_code") or frappe.form_dict.get("otp")
+        mobile = mobile_number or frappe.form_dict.get("mobile_number") or frappe.form_dict.get("phone")
         name = full_name or frappe.form_dict.get("full_name")
         mail = email or frappe.form_dict.get("email")
+        purp = purpose or frappe.form_dict.get("purpose")
+
+        # Fallback for Version 1 contract: resolve latest active challenge_id from mobile_number
+        if not c_id and mobile:
+            from ain_motabaq.services.otp_service import normalize_mobile_number
+            clean_mob = normalize_mobile_number(mobile)
+            c_id = frappe.db.get_value(
+                "Ain Motabaq OTP Challenge",
+                {"mobile_number": clean_mob, "is_consumed": 0},
+                "challenge_id",
+                order_by="creation desc"
+            )
 
         if not c_id or not code:
-            return error_response(message="challenge_id and otp_code are required.", code="MISSING_PARAMETERS")
+            return error_response(message="challenge_id (or mobile_number) and otp_code are required.", code="MISSING_PARAMETERS")
 
-        # 1. Verify OTP with single-use consumption
-        verification = s_verify_otp(challenge_id=c_id, otp_code=code)
-        mobile_number = verification["mobile_number"]
+        # 1. Verify OTP with single-use consumption and purpose validation
+        verification = s_verify_otp(challenge_id=c_id, otp_code=code, expected_purpose=purp)
+        verified_mobile = verification["mobile_number"]
 
         # 2. Get or create mobile user profile
-        profile_name = create_or_get_mobile_user(mobile_number=mobile_number, full_name=name, email=mail)
+        profile_name = create_or_get_mobile_user(mobile_number=verified_mobile, full_name=name, email=mail)
 
         # 3. Issue cryptographic 256-bit session token
         session_data = issue_session_token(profile_name)
 
         return response(data=session_data, message="Authenticated successfully.")
     except Exception as e:
-        return error_response(message=str(e), code="VERIFICATION_FAILED")
+        status_code = getattr(e, "http_status_code", 400)
+        return error_response(message=str(e), code="VERIFICATION_FAILED", status_code=status_code)
 
 @frappe.whitelist(allow_guest=True)
 def register(mobile_number: str = None, full_name: str = None, email: str = None):
@@ -87,6 +103,15 @@ def get_profile():
         return response(data=data, message="Profile retrieved successfully.")
     except Exception as e:
         return error_response(message=str(e), code="AUTHENTICATION_REQUIRED", status_code=401)
+
+@frappe.whitelist(allow_guest=True)
+def me():
+    """
+    Alias for get_profile() to maintain total compatibility with legacy and REST conventions.
+    Route: /api/method/ain_motabaq.api.v1.auth.me
+    """
+    return get_profile()
+
 
 @frappe.whitelist(allow_guest=True)
 def update_profile(full_name: str = None, email: str = None, preferred_language: str = None):

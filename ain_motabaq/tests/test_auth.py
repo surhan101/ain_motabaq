@@ -98,3 +98,40 @@ class TestAinMotabaqAuth(FrappeTestCase):
         token_doc.reload()
         self.assertFalse(token_doc.is_valid())
         self.assertEqual(token_doc.is_revoked, 1)
+
+    def test_expired_otp_rejected(self):
+        """Test that an expired OTP challenge is strictly rejected."""
+        otp_req = request_otp(self.test_phone, purpose="LOGIN")
+        c_id = otp_req["challenge_id"]
+        challenge_doc = frappe.get_doc("Ain Motabaq OTP Challenge", {"challenge_id": c_id})
+        challenge_doc.expires_at = add_to_date(now_datetime(), minutes=-10)
+        challenge_doc.save(ignore_permissions=True)
+        with self.assertRaises(frappe.exceptions.ValidationError):
+            verify_otp(c_id, "123456")
+
+    def test_get_profile_and_me_alias(self):
+        """Test retrieving profile via auth.get_profile and auth.me alias."""
+        profile_name = create_or_get_mobile_user(self.test_phone, full_name="User Profile Test")
+        session_info = issue_session_token(profile_name)
+        raw_token = session_info["token"]
+        frappe.local.request = frappe._dict({"headers": {"Authorization": f"Bearer {raw_token}"}})
+
+        from ain_motabaq.api.v1.auth import get_profile, me
+        res1 = get_profile()
+        self.assertTrue(res1.get("success"))
+        self.assertEqual(res1.get("code"), "OK")
+        self.assertIn("message", res1)
+        self.assertIn("data", res1)
+
+        # Verify exact shape: profile fields are direct keys under data (Contract A), NOT under data.profile
+        self.assertNotIn("profile", res1["data"], "data should not contain nested 'profile' object")
+        expected_keys = {"name", "mobile_number", "full_name", "email", "status", "phone_verified", "preferred_language", "last_active_at"}
+        self.assertTrue(expected_keys.issubset(set(res1["data"].keys())))
+        self.assertEqual(res1["data"]["mobile_number"], self.test_phone)
+        self.assertEqual(res1["data"]["name"], profile_name)
+
+        res2 = me()
+        self.assertTrue(res2.get("success"))
+        self.assertEqual(res2["data"]["name"], profile_name)
+        self.assertEqual(res2["data"]["mobile_number"], self.test_phone)
+

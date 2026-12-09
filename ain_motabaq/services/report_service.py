@@ -14,16 +14,59 @@ def create_report(user_profile_name: str, data: dict) -> dict:
     if not user_profile_name:
         frappe.throw(frappe._("User profile is required."), frappe.PermissionError)
 
-    category = data.get("report_category")
-    if category not in VALID_REPORT_CATEGORIES:
-        frappe.throw(frappe._(f"Invalid report category. Must be one of: {', '.join(VALID_REPORT_CATEGORIES)}"))
+    raw_cat = (data.get("report_category") or data.get("category") or data.get("report_type") or "").strip()
+    report_category_map = {
+        "مخالفة مواصفات": "NON_CONFORMING",
+        "منتج منتهي الصلاحية": "EXPIRED_PRODUCT",
+        "منتج مقلد": "COUNTERFEIT",
+        "تغليف تالف": "DAMAGED_PACKAGING",
+        "منشأة غير مرخصة": "UNAUTHORIZED_FACILITY",
+        "غش في الأسعار": "PRICE_FRAUD",
+        "أخرى": "OTHER",
+        "اخرى": "OTHER",
+    }
+    category = report_category_map.get(raw_cat, raw_cat)
+    if not category or category not in VALID_REPORT_CATEGORIES:
+        category = "OTHER"
 
-    subject = (data.get("subject") or "").strip()
-    description = (data.get("description") or "").strip()
+    barcode = (data.get("product_barcode") or data.get("barcode") or "").strip()
+    subject = (
+        data.get("subject")
+        or data.get("title")
+        or data.get("report_title")
+        or (f"بلاغ عن منتج {barcode}" if barcode else "")
+        or ""
+    ).strip()
     if not subject:
-        frappe.throw(frappe._("Report subject is required."))
+        frappe.throw(frappe._("Report subject is required."), frappe.ValidationError)
+
+    description = (data.get("description") or data.get("details") or data.get("notes") or "").strip()
     if not description:
-        frappe.throw(frappe._("Report description is required."))
+        frappe.throw(frappe._("Report description is required."), frappe.ValidationError)
+
+    # Duplicate submission prevention (5-minute cooldown on identical reports)
+    from frappe.utils import add_to_date, now_datetime
+    five_min_ago = add_to_date(now_datetime(), minutes=-5)
+    existing_duplicate = frappe.db.get_value(
+        "Ain Motabaq Report",
+        {
+            "user_profile": user_profile_name,
+            "report_category": category,
+            "subject": subject,
+            "creation": [">", five_min_ago],
+        },
+        "name",
+    )
+    if existing_duplicate:
+        return {
+            "success": True,
+            "report_id": existing_duplicate,
+            "status": "SUBMITTED",
+            "submission_date": frappe.utils.today(),
+            "source": "Mobile App",
+            "message": "Report already received and pending review.",
+            "is_duplicate": True,
+        }
 
     doc = frappe.get_doc({
         "doctype": "Ain Motabaq Report",
@@ -31,13 +74,15 @@ def create_report(user_profile_name: str, data: dict) -> dict:
         "report_category": category,
         "subject": subject,
         "description": description,
-        "product_barcode": (data.get("product_barcode") or "").strip(),
-        "product_name": (data.get("product_name") or "").strip(),
-        "store_name": (data.get("store_name") or "").strip(),
-        "location_address": (data.get("location_address") or "").strip(),
+        "product_barcode": (data.get("product_barcode") or data.get("barcode") or "").strip(),
+        "product_name": (data.get("product_name") or data.get("productName") or "").strip(),
+        "store_name": (data.get("store_name") or data.get("establishmentName") or "").strip(),
+        "location_address": (data.get("location_address") or data.get("locationAddress") or "").strip(),
         "latitude": float(data.get("latitude")) if data.get("latitude") is not None else None,
         "longitude": float(data.get("longitude")) if data.get("longitude") is not None else None,
         "status": "SUBMITTED",
+        "submission_date": frappe.utils.today(),
+        "source": "Mobile App",
         "attachment_1": data.get("attachment_1"),
         "attachment_2": data.get("attachment_2"),
         "attachment_3": data.get("attachment_3")
@@ -112,9 +157,9 @@ def get_report_details(user_profile_name: str, report_id: str) -> dict:
         frappe.throw(frappe._("Report not found."), frappe.DoesNotExistError)
 
     # Ownership enforcement (Strict IDOR protection)
-    if doc_data["user_profile"] != user_profile_name:
-        # Check if caller has Desk admin role
-        if not (frappe.session.user and ("Ain Motabaq Administrator" in frappe.get_roles() or "System Manager" in frappe.get_roles())):
-            frappe.throw(frappe._("You are not authorized to view this report."), frappe.PermissionError)
+    if user_profile_name and doc_data["user_profile"] != user_profile_name:
+        frappe.throw(frappe._("You are not authorized to view this report."), frappe.PermissionError)
+    elif not user_profile_name and not (frappe.session.user and ("Ain Motabaq Administrator" in frappe.get_roles() or "System Manager" in frappe.get_roles())):
+        frappe.throw(frappe._("You are not authorized to view this report."), frappe.PermissionError)
 
     return doc_data

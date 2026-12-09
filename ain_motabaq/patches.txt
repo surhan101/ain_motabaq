@@ -1,1 +1,2 @@
 # Ain Motabaq patches
+ain_motabaq.patches.v1_0.add_sync_and_performance_indexes

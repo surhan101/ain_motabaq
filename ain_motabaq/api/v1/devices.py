@@ -1,6 +1,6 @@
 import frappe
 from frappe.utils import now_datetime
-from ain_motabaq.api.v1 import response, error_response
+from ain_motabaq.api.v1 import response, error_response, extract_param
 from ain_motabaq.services.auth_service import authenticate_request
 
 @frappe.whitelist(allow_guest=True)
@@ -11,11 +11,11 @@ def register(push_token: str = None, platform: str = "android", device_model: st
     """
     try:
         profile, _ = authenticate_request()
-        token = push_token or frappe.form_dict.get("push_token")
-        plat = platform or frappe.form_dict.get("platform") or "android"
-        model = device_model or frappe.form_dict.get("device_model")
-        os_v = os_version or frappe.form_dict.get("os_version")
-        app_v = app_version or frappe.form_dict.get("app_version")
+        token = push_token or extract_param("push_token", "fcm_token", "device_token", "token")
+        plat = platform or extract_param("platform", "device_type") or "android"
+        model = device_model or extract_param("device_model", "device_name", "model")
+        os_v = os_version or extract_param("os_version", "os")
+        app_v = app_version or extract_param("app_version", "version")
 
         if not token:
             return error_response(message="push_token is required.", code="MISSING_PUSH_TOKEN")
