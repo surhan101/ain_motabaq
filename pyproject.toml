@@ -4,7 +4,7 @@ authors = [
     { name = "YSMO Development Team", email = "dev@ysmo.gov.ye"}
 ]
 description = "Ain Motabaq Mobile Platform for Consumer Protection, Product Conformity, Reports and Complaints"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
@@ -19,4 +19,4 @@ build-backend = "flit_core.buildapi"
 
 [tool.ruff]
 line-length = 110
-target-version = "py314"
+target-version = "py310"

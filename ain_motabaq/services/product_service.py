@@ -136,32 +136,33 @@ def lookup_by_barcode(barcode: str) -> dict:
                 }
             }
 
-        # 2. Check ERPNext Item Barcode integration if configured
-        item_barcode = frappe.db.get_value("Item Barcode", {"barcode": clean_barcode}, "parent")
-        if item_barcode:
-            item = frappe.get_doc("Item", item_barcode)
-            return {
-                "status": "FOUND",
-                "found": True,
-                "product": {
-                    "barcode": clean_barcode,
-                    "product_name_ar": item.item_name,
-                    "product_name_en": item.item_code,
-                    "brand": getattr(item, "brand", "") or "",
-                    "manufacturer_name": getattr(item, "manufacturer", "") or "",
-                    "country_of_origin": getattr(item, "country_of_origin", "") or "",
-                    "conformity_status": "UNDER_INSPECTION",
-                    "is_conforming": False,
-                    "status_label_ar": "قيد الفحص واستكمال المطابقة",
-                    "standard_specification": "",
-                    "certificate_number": "",
-                    "certificate_issue_date": None,
-                    "certificate_expiry_date": None,
-                    "organization_notes": "مسجل في قاعدة بيانات السلع، جاري استكمال توثيق شهادة المطابقة.",
-                    "description": item.description or "",
-                    "image": item.image or ""
+        # 2. Check ERPNext Item Barcode integration if ERPNext is installed
+        if frappe.db.exists("DocType", "Item Barcode") and frappe.db.exists("DocType", "Item"):
+            item_barcode = frappe.db.get_value("Item Barcode", {"barcode": clean_barcode}, "parent")
+            if item_barcode:
+                item = frappe.get_doc("Item", item_barcode)
+                return {
+                    "status": "FOUND",
+                    "found": True,
+                    "product": {
+                        "barcode": clean_barcode,
+                        "product_name_ar": item.item_name,
+                        "product_name_en": item.item_code,
+                        "brand": getattr(item, "brand", "") or "",
+                        "manufacturer_name": getattr(item, "manufacturer", "") or "",
+                        "country_of_origin": getattr(item, "country_of_origin", "") or "",
+                        "conformity_status": "UNDER_INSPECTION",
+                        "is_conforming": False,
+                        "status_label_ar": "قيد الفحص واستكمال المطابقة",
+                        "standard_specification": "",
+                        "certificate_number": "",
+                        "certificate_issue_date": None,
+                        "certificate_expiry_date": None,
+                        "organization_notes": "مسجل في قاعدة بيانات السلع، جاري استكمال توثيق شهادة المطابقة.",
+                        "description": item.description or "",
+                        "image": item.image or ""
+                    }
                 }
-            }
 
         # Explicit NOT_FOUND response
         return {

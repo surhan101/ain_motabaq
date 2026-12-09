@@ -34,14 +34,18 @@ def _parse_cursor(cursor_str: str):
         dt_part = parts[0].strip()
         dn_part = parts[1].strip()
         try:
-            get_datetime(dt_part)
-            return dt_part, dn_part
+            dt_obj = get_datetime(dt_part)
+            if getattr(dt_obj, "tzinfo", None):
+                dt_obj = dt_obj.replace(tzinfo=None)
+            return dt_obj.strftime("%Y-%m-%d %H:%M:%S.%f"), dn_part
         except Exception:
             return None, None
 
     try:
-        get_datetime(raw)
-        return raw, None
+        dt_obj = get_datetime(raw)
+        if getattr(dt_obj, "tzinfo", None):
+            dt_obj = dt_obj.replace(tzinfo=None)
+        return dt_obj.strftime("%Y-%m-%d %H:%M:%S.%f"), None
     except Exception:
         return None, None
 

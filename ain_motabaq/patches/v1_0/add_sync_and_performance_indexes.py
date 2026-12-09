@@ -16,14 +16,11 @@ def execute():
     ]
 
     for doctype, index_name, columns in indexes:
-        table_name = f"tab{doctype}"
-        if not frappe.db.table_exists(table_name):
+        if not frappe.db.table_exists(doctype):
             continue
 
         try:
-            existing_indexes = frappe.db.sql(f"SHOW INDEX FROM `{table_name}` WHERE Key_name = %s", (index_name,))
-            if not existing_indexes:
-                cols_str = ", ".join([f"`{c}`" for c in columns])
-                frappe.db.sql(f"ALTER TABLE `{table_name}` ADD INDEX `{index_name}` ({cols_str})")
+            # Uses Frappe's cross-database API (supports MariaDB, PostgreSQL, and SQLite)
+            frappe.db.add_index(doctype, columns, index_name=index_name)
         except Exception as e:
-            frappe.log_error(f"Failed to add index {index_name} on {table_name}: {str(e)}", "Ain Motabaq Migration")
+            frappe.log_error(f"Failed to add index {index_name} on {doctype}: {str(e)}", "Ain Motabaq Migration")

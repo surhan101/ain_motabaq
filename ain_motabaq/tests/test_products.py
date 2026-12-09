@@ -129,3 +129,40 @@ class TestAinMotabaqProducts(FrappeTestCase):
         self.assertIn("alerts", res)
         self.assertGreaterEqual(res["total_count"], 1)
         self.assertTrue(any(a["barcode"] == self.withdrawn_barcode for a in res["alerts"]))
+
+    def test_lookup_without_erpnext_item_barcode_returns_not_found(self):
+        """Barcode lookup must cleanly return NOT_FOUND when ERPNext is not installed."""
+        from unittest.mock import patch
+
+        orig_exists = frappe.db.exists
+
+        def mock_exists(dt, dn=None, *args, **kwargs):
+            if dt == "DocType" and dn in ("Item Barcode", "Item"):
+                return False
+            return orig_exists(dt, dn, *args, **kwargs)
+
+        with patch.object(frappe.db, "exists", side_effect=mock_exists):
+            res = lookup_by_barcode("0000000000000")
+            self.assertEqual(res["status"], "NOT_FOUND")
+            self.assertFalse(res["found"])
+
+    def test_sync_cursor_normalizes_iso_timezone(self):
+        """Sync cursor parser must normalize ISO timestamps for both MariaDB and PostgreSQL."""
+        from ain_motabaq.api.v1.sync import _parse_cursor
+
+        dt_str, name_str = _parse_cursor("2026-12-09T22:30:00+03:00::REP-001")
+        self.assertEqual(dt_str, "2026-12-09 22:30:00.000000")
+        self.assertEqual(name_str, "REP-001")
+
+    def test_migration_patch_uses_cross_db_add_index(self):
+        """Index patch must check table_exists(doctype) and invoke frappe.db.add_index."""
+        from unittest.mock import patch
+        from ain_motabaq.patches.v1_0.add_sync_and_performance_indexes import execute
+
+        with patch.object(frappe.db, "table_exists", return_value=True) as mock_te, \
+             patch.object(frappe.db, "add_index") as mock_ai:
+            execute()
+            self.assertEqual(mock_te.call_count, 5)
+            self.assertEqual(mock_ai.call_count, 5)
+            mock_te.assert_any_call("Ain Motabaq Report")
+            mock_ai.assert_any_call("Ain Motabaq Report", ["user_profile", "modified"], index_name="idx_report_user_modified")
